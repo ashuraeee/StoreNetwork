@@ -20,29 +20,30 @@ public class StorePanel extends JPanel {
             new String[]{"ID", "Название", "Город", "Улица"}, 0);
     private JTable table = new JTable(model);
 
-    private JTextField nameField = new JTextField();
-    private JTextField cityField = new JTextField();
-    private JTextField streetField = new JTextField();
+    private JTextField nameField = Style.field();
+    private JTextField cityField = Style.field();
+    private JTextField streetField = Style.field();
 
     public StorePanel(StoreController controller) {
         this.controller = controller;
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setLayout(new BorderLayout(12, 12));
+        setBackground(Style.BLACK);
 
         // Поля ввода
-        JPanel form = new JPanel(new GridLayout(2, 3, 10, 5));
-        form.add(new JLabel("Название"));
-        form.add(new JLabel("Город"));
-        form.add(new JLabel("Улица"));
+        JPanel form = Style.card(new GridLayout(2, 3, 10, 5));
+        form.add(Style.label("Название"));
+        form.add(Style.label("Город"));
+        form.add(Style.label("Улица"));
         form.add(nameField);
         form.add(cityField);
         form.add(streetField);
 
         // Кнопки
-        JButton addButton = new JButton("Добавить");
-        JButton updateButton = new JButton("Изменить");
-        JButton deleteButton = new JButton("Удалить");
+        JButton addButton = Style.button("Добавить", Style.ORANGE, Style.BLACK);
+        JButton updateButton = Style.button("Изменить", Style.GRAY, Style.ORANGE);
+        JButton deleteButton = Style.button("Удалить", Style.GRAY, Style.RED);
         JPanel buttons = new JPanel();
+        buttons.setBackground(Style.BLACK);
         buttons.add(addButton);
         buttons.add(updateButton);
         buttons.add(deleteButton);
@@ -51,12 +52,11 @@ public class StorePanel extends JPanel {
         updateButton.addActionListener(e -> update());
         deleteButton.addActionListener(e -> delete());
 
-        table.setRowHeight(25);
         table.setDefaultEditor(Object.class, null);
         table.getSelectionModel().addListSelectionListener(e -> fillFields());
 
         add(form, BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(Style.table(table), BorderLayout.CENTER);
         add(buttons, BorderLayout.SOUTH);
     }
 
